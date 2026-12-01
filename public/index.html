@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find AI models to try and compare estimated token costs.">
+  <title>Model Reality Check</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#compare">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Model Reality Check</span>
+        <span class="version">v1.0</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#compare" data-page="compare" aria-current="page">Compare</a>
+        <a href="#discover" data-page="discover">Discover</a>
+        <a href="#watchlist" data-page="watchlist">Watchlist</a>
+        <a href="#notebook" data-page="notebook">Test notebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section id="compare-page" data-view="compare" aria-labelledby="compare-title">
+      <div class="page-heading">
+        <div>
+          <h1 id="compare-title">Find a model for your task</h1>
+          <p>Compare the cost of a few models before you decide what to test.</p>
+        </div>
+        <button type="button" id="refresh" class="button secondary">Check for new models</button>
+      </div>
+      <p id="catalog-status" class="status catalog-status" role="status">Loading the OpenRouter catalog…</p>
+
+      <form id="compare-form" class="panel task-panel">
+        <div class="field task-field">
+          <label for="task">What do you want the model to do?</label>
+          <textarea id="task" rows="3" maxlength="1500" placeholder="For example, extract invoice fields from an image and return JSON."></textarea>
+          <button class="text-button example-button" id="example" type="button">Try an example</button>
+        </div>
+        <div class="compare-settings">
+          <fieldset>
+            <legend>What matters most?</legend>
+            <div class="segments">
+              <label><input type="radio" name="priority" value="cost" checked><span>Cost</span></label>
+              <label><input type="radio" name="priority" value="speed"><span>Speed</span></label>
+              <label><input type="radio" name="priority" value="quality"><span>Quality</span></label>
+            </div>
+          </fieldset>
+          <div class="token-fields">
+            <div class="field">
+              <label for="input-tokens">Input tokens</label>
+              <input id="input-tokens" type="number" min="1" max="10000000" step="1" value="1000" required>
+            </div>
+            <div class="field">
+              <label for="output-tokens">Output tokens</label>
+              <input id="output-tokens" type="number" min="1" max="10000000" step="1" value="500" required>
+            </div>
+          </div>
+        </div>
+        <div class="task-actions">
+          <div class="filters">
+            <label><input type="checkbox" id="free-only" checked> Free only</label>
+            <label><input type="checkbox" id="flexible-only" aria-describedby="flexible-help"> Flexible content</label>
+          </div>
+          <button type="submit" class="button primary">Compare models</button>
+        </div>
+        <p id="flexible-help" class="small subtle" hidden>Uses the moderation flag reported for the top provider. Provider rules can still apply.</p>
+      </form>
+
+      <section class="content-section" aria-labelledby="results-title">
+        <div class="section-heading results-heading">
+          <h2 id="results-title" tabindex="-1">Model comparison</h2>
+          <p id="result-order" role="status">Waiting for model data.</p>
+        </div>
+        <div id="results"></div>
+        <p id="estimate-note" class="small subtle" hidden>Estimates use USD token prices and any listed base request fee for one request. Other charges and rate limits can apply.</p>
+        <details id="benchmark-panel" class="panel catalog-panel" hidden>
+          <summary>Live speed benchmarks <span id="benchmark-count"></span></summary>
+          <div class="catalog-content">
+            <div class="filters" id="benchmark-filter" hidden>
+              <label><input id="benchmark-only" type="checkbox"> Only show models with free benchmarks</label>
+            </div>
+            <div class="field" id="benchmark-gateway-field" hidden>
+              <label for="benchmark-gateway">Benchmark gateway</label>
+              <select id="benchmark-gateway">
+                <option value="">All supported gateways</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="vercel">Vercel AI Gateway</option>
+              </select>
+            </div>
+            <p class="small subtle" id="benchmark-help">Each model gets the same sample prompt. Enter a key for each gateway you want to test. Keys clear when the run starts.</p>
+            <form id="benchmark-form" class="field" aria-describedby="benchmark-help">
+              <div class="field" id="benchmark-openrouter-credentials" hidden>
+                <label for="benchmark-key">OpenRouter API key</label>
+                <input id="benchmark-key" type="password" maxlength="200" autocomplete="off" spellcheck="false">
+                <a class="source-link small" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Get an OpenRouter key</a>
+              </div>
+              <div class="field" id="benchmark-vercel-credentials" hidden>
+                <label for="benchmark-vercel-key">Vercel AI Gateway API key</label>
+                <input id="benchmark-vercel-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="benchmark-vercel-help">
+                <p id="benchmark-vercel-help" class="small subtle">The app forwards this key to Vercel for the run and does not save it.</p>
+                <a class="source-link small" href="https://vercel.com/d?title=AI+Gateway+API+Keys&amp;to=%2F%5Bteam%5D%2F~%2Fai-gateway%2Fapi-keys" target="_blank" rel="noopener noreferrer">Get a Vercel AI Gateway key</a>
+              </div>
+              <div class="row-actions"><button id="benchmark-run" class="button secondary" type="submit">Run free benchmarks</button></div>
+            </form>
+            <p id="benchmark-status" class="status" role="status"></p>
+            <div id="benchmark-results" class="panel comparison" aria-label="Live benchmark results" hidden></div>
+          </div>
+        </details>
+      </section>
+
+      <details id="catalog-panel" class="panel catalog-panel">
+        <summary>Browse the model catalog <span id="catalog-count"></span></summary>
+        <div class="catalog-content">
+          <label for="catalog-filter">Find a model by name</label>
+          <input id="catalog-filter" type="search" maxlength="120" placeholder="Search the catalog">
+          <ul class="model-list" id="catalog-list"></ul>
+          <button class="button secondary" id="catalog-more" type="button" hidden>Show more models</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="discover-page" data-view="discover" aria-labelledby="discover-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="discover-title">Discover models</h1>
+          <p>Search Hugging Face for models built for a language or a specific task.</p>
+        </div>
+      </div>
+      <form id="niche-form" class="panel search-panel">
+        <label for="niche-query">Search the Hugging Face Hub</label>
+        <div class="inline-form">
+          <input type="search" id="niche-query" minlength="2" maxlength="100" placeholder="For example, Bulgarian" required>
+          <button type="submit" id="niche-button" class="button primary">Search models</button>
+        </div>
+        <p class="small subtle">Results link to model repositories. API access and price may vary.</p>
+        <p id="niche-status" class="status" role="status"></p>
+        <ul id="niche-list" class="model-list"></ul>
+      </form>
+
+      <details id="custom-panel" class="panel catalog-panel">
+        <summary>Add a custom model</summary>
+        <form id="custom-form" class="catalog-content">
+          <div class="form-grid">
+            <div class="field"><label for="custom-name">Model name</label><input id="custom-name" maxlength="100" required></div>
+            <div class="field"><label for="custom-provider">Provider</label><input id="custom-provider" maxlength="100" required></div>
+            <div class="field"><label for="custom-input">USD per million input tokens</label><input id="custom-input" type="number" min="0" max="100000" step="any" placeholder="Unknown if blank"></div>
+            <div class="field"><label for="custom-output">USD per million output tokens</label><input id="custom-output" type="number" min="0" max="100000" step="any" placeholder="Unknown if blank"></div>
+          </div>
+          <button type="submit" class="button secondary">Add model</button>
+          <p id="custom-status" class="status" role="status"></p>
+          <ul id="custom-list" class="model-list"></ul>
+        </form>
+      </details>
+    </section>
+
+    <section id="watchlist-page" data-view="watchlist" aria-labelledby="watchlist-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="watchlist-title">Watchlist</h1>
+          <p>Keep track of the models you want to try.</p>
+        </div>
+      </div>
+      <div id="watchlist-content" class="panel list-panel"></div>
+    </section>
+
+    <section id="notebook-page" data-view="notebook" aria-labelledby="notebook-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="notebook-title">Test notebook</h1>
+          <p>Record what happened when you tried a model yourself.</p>
+        </div>
+      </div>
+
+      <form id="notebook-form" class="panel notebook-panel">
+        <div class="form-grid">
+          <div class="field"><label for="note-model">Model name</label><input id="note-model" maxlength="160" required></div>
+          <div class="field">
+            <label for="note-outcome">Result</label>
+            <select id="note-outcome"><option>Passed</option><option>Mixed</option><option>Failed</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="note-task">What did you test?</label><input id="note-task" maxlength="300" required></div>
+        <div class="field"><label for="note-text">Notes <span class="subtle">(optional)</span></label><textarea id="note-text" maxlength="3000" rows="4"></textarea></div>
+        <button class="button primary" type="submit">Save test</button>
+        <p id="note-status" class="status" role="status"></p>
+      </form>
+      <section class="content-section" aria-labelledby="saved-tests"><h2 id="saved-tests">Saved tests</h2><div id="notebook-content" class="panel list-panel"></div></section>
+    </section>
+    <p id="app-status" class="sr-only" role="status"></p>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>Model Reality Check v1.0</span>
+    <span>Model data from <a href="https://openrouter.ai/models">OpenRouter</a> and <a href="https://huggingface.co/models">Hugging Face</a></span>
+  </footer>
+</body>
+</html>

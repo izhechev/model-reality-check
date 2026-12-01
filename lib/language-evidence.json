@@ -1,0 +1,1024 @@
+{
+  "checkedAt": "2026-11-27T16:01:19.802Z",
+  "data": {
+    "anthracite-org/magnum-v4-72b": {
+      "id": "anthracite-org/magnum-v4-72b",
+      "sha": "3ea7aecd096b6323fcc4c01c6cef11364c75e6b5",
+      "languages": [
+        "en"
+      ]
+    },
+    "baidu/ernie-5.5-flash-preview": {
+      "id": "baidu/ERNIE-5.5-Flash-Preview",
+      "sha": "ace1100dcde7bf4eb06add6ae11ce4f43a11ddfe",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "bytedance-seed/ui-tars-1.5-7b": {
+      "id": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "sha": "683d002dd99d8f95104d31e70391a39348857f4e",
+      "languages": [
+        "en"
+      ]
+    },
+    "coherelabs/c4ai-command-r-08-2024": {
+      "id": "CohereLabs/c4ai-command-r-08-2024",
+      "sha": "dc835b893cd3fb8f14b24970dbc2a0a6d3c22ee3",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    "coherelabs/c4ai-command-r-plus-08-2024": {
+      "id": "CohereLabs/c4ai-command-r-plus-08-2024",
+      "sha": "e808c1a2249354ca211c9f08d1338e5039f633f8",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    "coherelabs/c4ai-command-r7b-12-2024": {
+      "id": "CohereLabs/c4ai-command-r7b-12-2024",
+      "sha": "4f3d0aa6856e322f2f4480fe65420d5d53d297b8",
+      "languages": [
+        "ar",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "coherelabs/command-a-plus-05-2026-bf16": {
+      "id": "CohereLabs/command-a-plus-05-2026-bf16",
+      "sha": "5fb6fde5fd12ff89356aae552e11883bc49f069b",
+      "languages": [
+        "ar",
+        "bg",
+        "bn",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fil",
+        "fr",
+        "ga",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "ms",
+        "mt",
+        "nl",
+        "no",
+        "pa",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "ta",
+        "te",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh"
+      ]
+    },
+    "gryphe/mythomax-l2-13b": {
+      "id": "Gryphe/MythoMax-L2-13b",
+      "sha": "58e77dd48a65176f97f6f376c93efe9caad9c130",
+      "languages": [
+        "en"
+      ]
+    },
+    "ibm-granite/granite-4.2-8b": {
+      "id": "ibm-granite/granite-4.2-8b",
+      "sha": "a7042144125ce5ae64f89610e8289647fc000b9a",
+      "languages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt",
+        "zh"
+      ]
+    },
+    "liquidai/lfm2.5-24b-a2b": {
+      "id": "LiquidAI/LFM2.5-24B-A2B",
+      "sha": "3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt",
+        "ru",
+        "th",
+        "vi",
+        "zh"
+      ]
+    },
+    "liquidai/lfm3-1.7b": {
+      "id": "LiquidAI/LFM3-1.7B",
+      "sha": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt",
+        "ru",
+        "th",
+        "vi",
+        "zh"
+      ]
+    },
+    "meta-llama/llama-3.1-70b-instruct": {
+      "id": "meta-llama/Llama-3.1-70B-Instruct",
+      "sha": "1605565b47bb9346c5515c34102e054115b4f98b",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "pt",
+        "th"
+      ]
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "pt",
+        "th"
+      ]
+    },
+    "meta-llama/llama-3.2-3b-instruct": {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "sha": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "pt",
+        "th"
+      ]
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "id": "meta-llama/Llama-3.3-70B-Instruct",
+      "sha": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "pt",
+        "th"
+      ]
+    },
+    "meta-llama/llama-4-maverick-17b-128e-instruct": {
+      "id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "sha": "73d14711bcc77c16df3470856949c3764056b617",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "pt",
+        "th",
+        "tl",
+        "vi"
+      ]
+    },
+    "meta-llama/llama-4-scout-17b-16e-instruct": {
+      "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "sha": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "pt",
+        "th",
+        "tl",
+        "vi"
+      ]
+    },
+    "meta-llama/llama-guard-4-12b": {
+      "id": "meta-llama/Llama-Guard-4-12B",
+      "sha": "87acb4b94e930c3d679e6e7ee9d57e2feab9ea71",
+      "languages": [
+        "en"
+      ]
+    },
+    "meta-models/muse-spark-open-816b-a42b": {
+      "id": "meta-models/Muse-Spark-Open-816B-A42B",
+      "sha": "a604fa753b672b5dca3304d8648cf756120e29db",
+      "languages": [
+        "en"
+      ]
+    },
+    "microsoft/phi-4": {
+      "id": "microsoft/phi-4",
+      "sha": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "languages": [
+        "en"
+      ]
+    },
+    "mistralai/ministral-3-14b-instruct-2512": {
+      "id": "mistralai/Ministral-3-14B-Instruct-2512",
+      "sha": "d5c22c88d8d86ab6a1eb7a0a804720a111810dee",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt",
+        "zh"
+      ]
+    },
+    "mistralai/ministral-3-3b-instruct-2512": {
+      "id": "mistralai/Ministral-3-3B-Instruct-2512",
+      "sha": "d07744a1b69c36ce86636d90ac03c7ca710d40d4",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt",
+        "zh"
+      ]
+    },
+    "mistralai/ministral-3-8b-instruct-2512": {
+      "id": "mistralai/Ministral-3-8B-Instruct-2512",
+      "sha": "d2ff65a33fc5f72d77a65a2bc366feefd44ca320",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-large-3-675b-instruct-2512": {
+      "id": "mistralai/Mistral-Large-3-675B-Instruct-2512",
+      "sha": "51330c9da67945183568346369a07be224e5e1b0",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-large-4-1t-a52b": {
+      "id": "mistralai/Mistral-Large-4-1T-A52B",
+      "sha": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "languages": [
+        "ar",
+        "bg",
+        "bn",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "ga",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "ms",
+        "mt",
+        "ne",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-large-instruct-2407": {
+      "id": "mistralai/Mistral-Large-Instruct-2407",
+      "sha": "a286006d554cb37a61d13c7ae61bc90cc1d372fc",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "ru",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-medium-3.5-128b": {
+      "id": "mistralai/Mistral-Medium-3.5-128B",
+      "sha": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+      "languages": [
+        "ar",
+        "bn",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "ne",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-nemo-instruct-2407": {
+      "id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "sha": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "pt",
+        "ru",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-small-24b-instruct-2501": {
+      "id": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "sha": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "ru",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-small-3.1-24b-instruct-2503": {
+      "id": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+      "sha": "6422280d08bb8453a133c022ef110d6fdef41559",
+      "languages": [
+        "ar",
+        "bn",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "ne",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-small-3.2-24b-instruct-2506": {
+      "id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "sha": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "languages": [
+        "ar",
+        "bn",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "ne",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "mistralai/mistral-small-4-119b-2603": {
+      "id": "mistralai/Mistral-Small-4-119B-2603",
+      "sha": "7ecb947bde3885a67436a956c76681660eb32456",
+      "languages": [
+        "ar",
+        "bn",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "ne",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "mistralai/mixtral-8x22b-instruct-v0.1": {
+      "id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+      "sha": "cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it"
+      ]
+    },
+    "mistralai/voxtral-small-24b-2507": {
+      "id": "mistralai/Voxtral-Small-24B-2507",
+      "sha": "da5b42409f279fdd92febee0511a6c32828569c1",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    "motif-technologies/motif-3": {
+      "id": "Motif-Technologies/Motif-3",
+      "sha": "2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a",
+      "languages": [
+        "en",
+        "ko"
+      ]
+    },
+    "nousresearch/hermes-4-405b": {
+      "id": "NousResearch/Hermes-4-405B",
+      "sha": "88e3dce03c4a5535e2f4a2bcc08e939a2b302f82",
+      "languages": [
+        "en"
+      ]
+    },
+    "nvidia/nemotron-3.5-content-safety": {
+      "id": "nvidia/Nemotron-3.5-Content-Safety",
+      "sha": "35645ed3543b7e7ffaed2e788699e57a5051497c",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "th",
+        "zh"
+      ]
+    },
+    "nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16": {
+      "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "sha": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja"
+      ]
+    },
+    "nvidia/nvidia-nemotron-3-super-120b-a12b-fp8": {
+      "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "sha": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "zh"
+      ]
+    },
+    "nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16": {
+      "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "sha": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    "nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16": {
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "sha": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja"
+      ]
+    },
+    "nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16": {
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "sha": "fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja"
+      ]
+    },
+    "qwen/qwen2.5-72b-instruct": {
+      "id": "Qwen/Qwen2.5-72B-Instruct",
+      "sha": "495f39366efef23836d0cfae4fbe635880d2be31",
+      "languages": [
+        "en"
+      ]
+    },
+    "qwen/qwen2.5-coder-32b-instruct": {
+      "id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "sha": "381fc969f78efac66bc87ff7ddeadb7e73c218a7",
+      "languages": [
+        "en"
+      ]
+    },
+    "qwen/qwen2.5-vl-72b-instruct": {
+      "id": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "sha": "89c86200743eec961a297729e7990e8f2ddbc4c5",
+      "languages": [
+        "en"
+      ]
+    },
+    "reflection/beam-1.0-501b-a23b": {
+      "id": "reflection/Beam-1.0-501B-A23B",
+      "sha": "877a5d6973c6ae6a55335483002c06717662d23c",
+      "languages": [
+        "en"
+      ]
+    },
+    "sao10k/l3-8b-lunaris-v1": {
+      "id": "Sao10K/L3-8B-Lunaris-v1",
+      "sha": "8479c2a7ee119c935b9a02c921cc2a85b698dfe8",
+      "languages": [
+        "en"
+      ]
+    },
+    "sao10k/l3.1-70b-euryale-v2.2": {
+      "id": "Sao10K/L3.1-70B-Euryale-v2.2",
+      "sha": "62b47ff8c2c24d326a7b960773b9c853400150b6",
+      "languages": [
+        "en"
+      ]
+    },
+    "stepfun-ai/step-3.7-flash": {
+      "id": "stepfun-ai/Step-3.7-Flash",
+      "sha": "5f6244077ac62e04eec3f320501ff8c2b293373a",
+      "languages": [
+        "en"
+      ]
+    },
+    "tencent/hy-mt2-1.8b": {
+      "id": "tencent/Hy-MT2-1.8B",
+      "sha": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+      "languages": [
+        "ar",
+        "bn",
+        "bo",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "gu",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "kk",
+        "km",
+        "ko",
+        "mn",
+        "mr",
+        "ms",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "ta",
+        "te",
+        "th",
+        "tl",
+        "tr",
+        "ug",
+        "uk",
+        "ur",
+        "vi",
+        "zh"
+      ]
+    },
+    "tencent/hy-mt2-30b-a3b": {
+      "id": "tencent/Hy-MT2-30B-A3B",
+      "sha": "d3ead4dba61c09aac60a261a96ad1df3e705febb",
+      "languages": [
+        "ar",
+        "bn",
+        "bo",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "gu",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "kk",
+        "km",
+        "ko",
+        "mn",
+        "mr",
+        "ms",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "ta",
+        "te",
+        "th",
+        "tl",
+        "tr",
+        "ug",
+        "uk",
+        "ur",
+        "vi",
+        "zh"
+      ]
+    },
+    "tencent/hy-mt2-7b": {
+      "id": "tencent/Hy-MT2-7B",
+      "sha": "9b0eb4e8f001def3e5ff6469a0ac96fdb39ec223",
+      "languages": [
+        "ar",
+        "bn",
+        "bo",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "gu",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "kk",
+        "km",
+        "ko",
+        "mn",
+        "mr",
+        "ms",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "ta",
+        "te",
+        "th",
+        "tl",
+        "tr",
+        "ug",
+        "uk",
+        "ur",
+        "vi",
+        "zh"
+      ]
+    },
+    "xiaomimimo/mimo-v2.6-flash-mopd": {
+      "id": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "sha": "a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "xiaomimimo/mimo-v2.6-flash-rl": {
+      "id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+      "sha": "9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "xiaomimimo/mimo-v2.6-pro-rl": {
+      "id": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.5": {
+      "id": "zai-org/GLM-4.5",
+      "sha": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.5-air": {
+      "id": "zai-org/GLM-4.5-Air",
+      "sha": "a24ceef6ce4f3536971efe9b778bdaa1bab18daa",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.5v": {
+      "id": "zai-org/GLM-4.5V",
+      "sha": "ed47433b37111465ec527affaaddceff371bca04",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.6": {
+      "id": "zai-org/GLM-4.6",
+      "sha": "be72194883d968d7923a07e2f61681ea9a2826d1",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.6v": {
+      "id": "zai-org/GLM-4.6V",
+      "sha": "4e2d47eb0b41c5280d8294b17cef9e94fdcfff46",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.7": {
+      "id": "zai-org/GLM-4.7",
+      "sha": "602d01efcdd332c5238ca4bcede555defbe83eb7",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-4.7-flash": {
+      "id": "zai-org/GLM-4.7-Flash",
+      "sha": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-5": {
+      "id": "zai-org/GLM-5",
+      "sha": "c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-5.1": {
+      "id": "zai-org/GLM-5.1",
+      "sha": "26e1bd6e011feb778d25ae34b09b07074139d92d",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-5.2": {
+      "id": "zai-org/GLM-5.2",
+      "sha": "cf457fa734ab149ffef225f80893eb38c6ff5cdc",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-5.3": {
+      "id": "zai-org/GLM-5.3",
+      "sha": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    "zai-org/glm-5.3-flash": {
+      "id": "zai-org/GLM-5.3-Flash",
+      "sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+      "languages": [
+        "en",
+        "zh"
+      ]
+    }
+  }
+}
