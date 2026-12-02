@@ -29,7 +29,7 @@ function hasFeature(model, feature) {
   return inputs.includes(feature);
 }
 
-export function rankModels(models, options, needs = analyzeTask(options), hasEvidence = () => false) {
+export function rankModels(models, options, needs = analyzeTask(options), evidenceRank = () => -1) {
   if (needs.specialty) return [];
 
   const price = model => estimate(model, needs.inputTokens, needs.outputTokens) ?? Infinity;
@@ -69,13 +69,11 @@ export function rankModels(models, options, needs = analyzeTask(options), hasEvi
     if (options.priority === "quality") {
       const byCapabilities = capabilityScore(b) - capabilityScore(a);
       if (byCapabilities) return byCapabilities;
-    }
-    if (a.free !== b.free) return a.free ? -1 : 1;
-    if (options.priority === "quality") {
-      const byEvidence = Number(hasEvidence(b)) - Number(hasEvidence(a));
+      const byEvidence = evidenceRank(b) - evidenceRank(a);
       if (byEvidence) return byEvidence;
     }
-    return price(a) - price(b) || Number(hasEvidence(b)) - Number(hasEvidence(a)) ||
+    if (a.free !== b.free) return a.free ? -1 : 1;
+    return price(a) - price(b) || Number(evidenceRank(b) >= 0) - Number(evidenceRank(a) >= 0) ||
       a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
   });
   const shown = new Set();
@@ -85,6 +83,19 @@ export function rankModels(models, options, needs = analyzeTask(options), hasEvi
     shown.add(key);
     return true;
   });
+}
+
+export function freePaidComparison(models, options, needs, evidenceRank) {
+  const quality = { ...options, priority: "quality" };
+  const requirements = { ...needs, hard: needs.hard.filter(feature => feature !== "free") };
+  const listed = models.filter(model => model.source !== "custom");
+  const [free] = rankModels(listed.filter(model => model.free), quality, requirements, evidenceRank);
+  const [paid] = rankModels(listed.filter(model => !model.free &&
+    (model.input > 0 || model.output > 0 || model.request > 0)), quality, requirements, evidenceRank);
+  const differences = (model, other) => model && other
+    ? needs.soft.filter(feature => feature !== "free" && hasFeature(model, feature) && !hasFeature(other, feature))
+    : [];
+  return { free, paid, freeExtras: differences(free, paid), paidExtras: differences(paid, free) };
 }
 
 export function money(value) {

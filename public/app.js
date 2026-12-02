@@ -1,4 +1,4 @@
-import { estimate, hasCurrentPrice, money, rankModels } from "./comparison.js";
+import { estimate, freePaidComparison, hasCurrentPrice, money, rankModels } from "./comparison.js";
 import { analyzeTask, requirementLabel } from "./task-matcher.js";
 import { benchmarkGateways, benchmarkModel, canBenchmark } from "./benchmark.js";
 import { evidenceTopics, taskEvidenceKey, taskEvidenceTopic } from "./task-evidence.js";
@@ -357,7 +357,7 @@ function recommendationReason(model, needs, { topic, published, hub, record }) {
   if (record) {
     const source = evidenceTopics[topic];
     const sample = record.sampleSize ? " on " + number.format(record.sampleSize) + " financial-report questions" : "";
-    evidence.append(record.benchmark + " · " + number.format(record.score) + "%" + sample + ". ", link(source.source, source.link));
+    evidence.append(record.benchmark + " · " + scoreText(record) + sample + ". ", link(source.source, source.link));
   } else if (hub?.data.length) {
     const result = hub.data[0];
     const source = modelLink({ id: model.hubId, source: "huggingface" });
@@ -393,25 +393,112 @@ function describeMatch(needs, options) {
   return summary.join(" ");
 }
 
+function scoreText(record) {
+  return number.format(record.score) + (record.metric ? " " + record.metric : "%");
+}
+
+function renderPriceComparison(pair, needs, topic, recordFor, published) {
+  const panel = byId("price-comparison");
+  const content = byId("price-comparison-results");
+  panel.hidden = !pair?.free && !pair?.paid;
+  if (panel.hidden) {
+    content.replaceChildren();
+    return;
+  }
+  const { free, paid, freeExtras, paidExtras } = pair;
+  const rows = [element("p", "small subtle", "Top listings for this task using Quality. Prices are estimated per request.")];
+  for (const [label, model] of [["Free", free], ["Paid", paid]]) {
+    const row = element("p", "small");
+    row.append(element("strong", "", label + " · "));
+    if (model) {
+      const source = modelLink(model);
+      row.append(source ? link(model.name, source) : model.name,
+        " · " + money(estimate(model, needs.inputTokens, needs.outputTokens)));
+    } else {
+      row.append("No listing meets these requirements.");
+    }
+    rows.push(row);
+  }
+  if (free && paid) {
+    const freeScore = recordFor(free);
+    const paidScore = recordFor(paid);
+    const evidence = element("p", "small subtle");
+    if (freeScore && paidScore && freeScore.benchmark === paidScore.benchmark && freeScore.metric === paidScore.metric) {
+      const sample = record => record.sampleSize ? " on " + number.format(record.sampleSize) + " questions" : "";
+      evidence.append(freeScore.benchmark + " · Free " + scoreText(freeScore) + sample(freeScore) +
+        " · Paid " + scoreText(paidScore) + sample(paidScore) + ".");
+      if (!freeScore.sampleSize && !paidScore.sampleSize) {
+        const difference = Number(Math.abs(paidScore.score - freeScore.score).toFixed(2));
+        if (difference) {
+          evidence.append(" " + (paidScore.score > freeScore.score ? "Paid" : "Free") + " scored " +
+            number.format(difference) + (paidScore.metric ? " " + paidScore.metric : " percentage points") + " higher.");
+        }
+      }
+    } else if (published?.state === "loading") {
+      evidence.textContent = "Checking published scores for both listings…";
+    } else if (published?.state === "unavailable") {
+      evidence.textContent = "The benchmark source is unavailable right now.";
+    } else {
+      const available = [[freeScore, "Free"], [paidScore, "Paid"]].flatMap(([record, label]) =>
+        record ? [label + " · " + record.benchmark + " · " + scoreText(record) + "."] : []);
+      evidence.textContent = [...available, "A shared task benchmark is unavailable for these listings."].join(" ");
+    }
+    if (freeScore || paidScore) {
+      const source = evidenceTopics[topic];
+      evidence.append(" ", link(source.source, source.link));
+    }
+    rows.push(evidence);
+    for (const [key, label] of [["context", "Context window"], ["maxOutput", "Max output"]]) {
+      if (Number.isFinite(free[key]) && Number.isFinite(paid[key]) && free[key] !== paid[key]) {
+        rows.push(element("p", "small subtle", label + " · " + number.format(free[key]) +
+          " free vs " + number.format(paid[key]) + " paid tokens (provider listings)."));
+      }
+    }
+    for (const [label, extras] of [["Free", freeExtras], ["Paid", paidExtras]]) {
+      if (extras.length) {
+        rows.push(element("p", "small subtle", label + " lists additional requested preferences · " +
+          extras.map(requirementLabel).join(", ") + "."));
+      }
+    }
+  }
+  if (needs.includesMedia) rows.push(element("p", "small subtle", "Media charges are separate."));
+  if (free?.outputIncludesReasoning || paid?.outputIncludesReasoning) {
+    rows.push(element("p", "small subtle", "Output tokens include billed thinking tokens."));
+  }
+  content.replaceChildren(...rows);
+}
+
 function renderComparison() {
   const options = state.comparison ?? formOptions();
   const models = allModels();
   const needs = analyzeTask(options);
   const topic = taskEvidenceTopic(options.task, needs);
-  const published = !needs.specialty && Object.hasOwn(evidenceTopics, topic) ? checkEvidence("/api/task-evidence?topic=" + topic, options) : null;
+  const published = !needs.specialty && topic !== "code-video" && Object.hasOwn(evidenceTopics, topic)
+    ? checkEvidence("/api/task-evidence?topic=" + topic, options) : null;
   const entries = new Map((published?.data ?? []).map(record => [record.key, record]));
-  const recordFor = model => entries.get(taskEvidenceKey(model, topic));
+  const recordFor = topic === "code-video"
+    ? model => Number.isFinite(model.codeVideoElo)
+      ? { benchmark: "Design Arena Code to Video", score: model.codeVideoElo, metric: "Elo" } : undefined
+    : model => entries.get(taskEvidenceKey(model, topic));
   const hasEvidence = model => Boolean(recordFor(model));
+  const evidenceRank = model => {
+    const record = recordFor(model);
+    if (!record) return -1;
+    return record.metric === "Elo" ? record.score : 0;
+  };
   const matchSummary = describeMatch(needs, options);
   const gateway = benchmarkOnly.checked ? benchmarkGateway.value : "";
-  const benchmarkable = rankModels(models.filter(model => canBenchmark(model) && (!gateway || model.source === gateway)), options, needs, hasEvidence);
-  const ranked = benchmarkOnly.checked ? benchmarkable : rankModels(models, options, needs, hasEvidence);
+  const benchmarkable = rankModels(models.filter(model => canBenchmark(model) && (!gateway || model.source === gateway)), options, needs, evidenceRank);
+  const ranked = benchmarkOnly.checked ? benchmarkable : rankModels(models, options, needs, evidenceRank);
   const selected = ranked.slice(0, 3);
   setBenchmarkModels(selected, benchmarkable.length > 0);
   const results = byId("results");
   const orderMessage = byId("result-order");
   const estimateNote = byId("estimate-note");
   estimateNote.hidden = selected.length === 0;
+  const pair = options.task && !needs.specialty && !benchmarkOnly.checked
+    ? freePaidComparison(models, options, needs, evidenceRank) : null;
+  renderPriceComparison(pair, needs, topic, recordFor, published);
 
   if (needs.specialty) {
     const message = element("p", "panel empty", "This comparison prices text requests. ");
@@ -446,7 +533,7 @@ function renderComparison() {
     speed: selected.some(model => model.firstTokenMs) ?
       "Ordered by published time to first token where available, then by estimated cost." :
       "No published speed data for these settings. Showing models by estimated cost, with free options first.",
-    quality: "Ordered by listed task capabilities, with free options first. Relevant published results are preferred when available."
+    quality: "Ordered by listed task capabilities and published evidence where available, then by cost."
   };
   const orderParts = [matchSummary, needs.soft.length ? "Optional matches come first." : "", order[options.priority]];
   const cost = model => estimate(model, needs.inputTokens, needs.outputTokens);
@@ -464,7 +551,7 @@ function renderComparison() {
   selected.forEach((model, index) => {
     const highlight = index === 0 && options.priority === "cost" && firstCost === minimum;
     const record = recordFor(model);
-    const hub = !record && model.source !== "custom" && modelIdPattern.test(model.hubId ?? "") && !model.hubId.includes(":") &&
+    const hub = !record && topic !== "code-video" && model.source !== "custom" && modelIdPattern.test(model.hubId ?? "") && !model.hubId.includes(":") &&
       modelLink({ id: model.hubId, source: "huggingface" }) ?
       checkEvidence("/api/model-evidence?" + new URLSearchParams({ id: model.hubId, topic }), options) : null;
     const label = record || hub?.data.length ? "Published evaluation" : "Untested";
@@ -474,6 +561,7 @@ function renderComparison() {
   results.replaceChildren(comparison);
   const notes = ["Estimates use " + number.format(needs.inputTokens) + " input and " +
     number.format(needs.outputTokens) + " output tokens, plus any listed base request fee."];
+  if (selected.some(model => model.outputIncludesReasoning)) notes.push("Output tokens include billed thinking tokens.");
   if (needs.includesMedia) notes.push("Media charges are separate.");
   if (selected.some(model => model.maxOutput == null)) notes.push("Some output limits are unlisted.");
   if (needs.hard.some(feature => ["json", "schema", "tools"].includes(feature)) && selected.some(model => model.source === "openrouter")) {
@@ -484,18 +572,41 @@ function renderComparison() {
   estimateNote.textContent = notes.join(" ");
   if (selected.some(hasEvidence)) {
     const source = evidenceTopics[topic];
-    estimateNote.append(" " + source.scope + " ", link("Benchmark method", source.method));
+    estimateNote.append(" " + source.scope);
+    if (source.method) estimateNote.append(" ", link("Benchmark method", source.method));
   }
 }
 
-function row(title, detail, actions) {
+function row(title, detail, actions, extra) {
   const node = element("li");
   const text = element("div");
   text.append(element("strong", "", title), element("p", "small subtle", detail));
+  if (extra) text.append(extra);
   const controls = element("div", "row-actions");
   controls.append(...actions);
   node.append(text, controls);
   return node;
+}
+
+function catalogHighlights(model) {
+  const facts = [];
+  if (model.inputs?.length) facts.push("Inputs · " + model.inputs.join(", "));
+  if (model.outputs?.length) facts.push("Outputs · " + model.outputs.join(", "));
+  if (model.context) facts.push("Context window · " + number.format(model.context) + " tokens");
+  if (model.maxOutput) facts.push("Max output · " + number.format(model.maxOutput) + " tokens");
+  if (model.parameters?.includes("tools")) facts.push("Tool calling");
+  if (model.parameters?.includes("structured_outputs")) facts.push("Structured JSON output");
+  if (Number.isFinite(model.codeVideoElo)) {
+    facts.push("Code to Video · " + number.format(model.codeVideoElo) + " Elo (OpenRouter)");
+  }
+  if (!facts.length && !model.description) return null;
+  const details = element("details", "model-highlights");
+  const summary = element("summary", "small", "Model highlights");
+  summary.setAttribute("aria-label", "Model highlights for " + model.name);
+  details.append(summary);
+  if (facts.length) details.append(element("p", "small subtle", facts.join(" • ")));
+  if (model.description) details.append(element("p", "small subtle", "Provider description · " + model.description));
+  return details;
 }
 
 function renderCatalog() {
@@ -512,7 +623,7 @@ function renderCatalog() {
     const href = modelLink(model);
     const actions = href ? [link("View source", href)] : [];
     actions.push(savedAction(model));
-    return row(model.name, model.provider + " · " + priceText(model), actions);
+    return row(model.name, model.provider + " · " + priceText(model), actions, catalogHighlights(model));
   });
   byId("catalog-list").replaceChildren(...(rows.length ? rows : [element("li", "subtle", "No models to show.")]));
   byId("catalog-more").hidden = matches.length <= state.catalogLimit;

@@ -36,6 +36,10 @@ const negative = /\b(?:no|without|avoid|skip|never|don['’]t|do not|doesn['’]
 const outputVerb = /\b(?:return|produce|output|respond|reply|emit|give|export|generate|format|write|reply with)\b/;
 const inputVerb = /\b(?:read|analy[sz]e|extract|parse|inspect|describe|classify|caption|summari[sz]e|review|understand|interpret|accept|process|take|transcribe|handle|upload|attach|from|given|on|using)\b/;
 const explicitFeature = /\b(?:supports?|capable of|needs?|requires?|must|has to|can use|compatible with|only)\b/;
+const animationTarget = /\b(?:animat(?:e|ion|ions|ed)|videos?|motion graphics|mp4|tiktok|teaser|screencast)\b/;
+const animationCode = /\b(?:code[- ]to[- ]video|(?:three|p5)\.js|ffmpeg|remotion|hyperframes|manim|(?:html|javascript) canvas|(?:code|programmatically)\s+(?:the|an?|this|my)\b|(?:write|generate|provide|return|render|create|build|make|use|using|with|in|by)\s+(?:[\w.-]+\s+){0,5}(?:code|javascript|typescript|python)\b)/;
+const renderMedia = new Set(["image", "audio", "video"]);
+const mediaInspection = /\b(?:read|analy[sz]e|extract|parse|inspect|describe|classify|caption|summari[sz]e|review|understand|interpret|accept|process|transcribe|handle|look at)\s+(?:(?:the|a|an|this|these|my|our|attached|uploaded|provided|reference|original|from|frames|data|of|and|or|\d+[- ]second)\s+)*$/;
 
 const specialtyRules = [
   ["image generation", /\b(?:text[- ]to[- ]image|image generation|(?:generate|create|draw|render|make)\s+(?:(?:an?|the|new|original)\s+)?(?:images?|pictures?|illustrations?|logos?)(?![a-z]|\s+(?:description|caption|analysis|prompt)))\b/],
@@ -86,6 +90,14 @@ function meaningful(feature, clause, index, word) {
   if (/\babout\s*(?:the\s+)?$/.test(before) || (feature === "video" && /^\s+games?\b/.test(tail))) return false;
   return inputVerb.test(before) || explicitFeature.test(before) || optional.test(before) || bareFeature ||
     /^\s*(?:input|support|required|optional)\b/.test(tail);
+}
+
+function needsMediaInput(clause, index, word) {
+  const before = clause.slice(0, index);
+  const after = clause.slice(index + word.length);
+  return /\binput$/.test(word) || /^\s+(?:input|support|required)\b/.test(after) ||
+    mediaInspection.test(before) ||
+    (/\b(?:attached|uploaded)\s+$/.test(before) && /^.{0,32}\bas (?:a |the )?(?:visual |audio )?reference\b/.test(after));
 }
 
 function tokenCount(raw) {
@@ -144,20 +156,30 @@ export function analyzeTask(options) {
   let budget = null;
   let budgetInclusive = true;
   let specialty = null;
+  const clauses = fragments(options.task ?? "");
+  const codeVideo = clauses.some(clause => animationTarget.test(clause)) &&
+    clauses.flatMap(clause => clause.split(/,\s*|\b(?:instead|(?:i|we) (?:want|need) to)\s+/)).some(clause => {
+      const match = animationCode.exec(clause);
+      return match && !negative.test(match[0]) && mode(clause, match.index, match.index + match[0].length) !== "ignore";
+    });
   const add = (feature, requirement) => {
     if (requirement === "hard") hard.add(feature);
     if (requirement === "soft") soft.add(feature);
   };
 
-  for (const clause of fragments(options.task ?? "")) {
+  for (const clause of clauses) {
     for (const [feature, pattern] of Object.entries(featureTerms)) {
       if (feature === "json" && /\bjson schema\b/.test(clause)) continue;
       for (const match of clause.matchAll(pattern)) {
-        if (!meaningful(feature, clause, match.index, match[0])) continue;
+        const requiresFeature = codeVideo && renderMedia.has(feature)
+          ? needsMediaInput(clause, match.index, match[0])
+          : meaningful(feature, clause, match.index, match[0]);
+        if (!requiresFeature) continue;
         add(feature, mode(clause, match.index, match.index + match[0].length));
       }
     }
     for (const [label, pattern] of specialtyRules) {
+      if (codeVideo && label === "video generation") continue;
       const match = clause.match(pattern);
       if (match && mode(clause, match.index, match.index + match[0].length) === "hard") specialty ??= label;
     }
@@ -191,7 +213,7 @@ export function analyzeTask(options) {
   const inputTokens = Math.max(options.inputTokens, tokenNeeds.input ?? 0);
   const outputTokens = Math.max(options.outputTokens, tokenNeeds.output ?? 0);
   return {
-    hard: [...hard], soft: [...soft], inputTokens, outputTokens, budget, budgetInclusive, specialty,
+    hard: [...hard], soft: [...soft], inputTokens, outputTokens, budget, budgetInclusive, specialty, codeVideo,
     includesMedia: [...hard].some(feature => mediaRequirements.has(feature)),
     context: Math.max(inputTokens + outputTokens, tokenNeeds.context ?? 0),
     askForOutputLimit: options.requireOutputLimit || tokenNeeds.output !== null,

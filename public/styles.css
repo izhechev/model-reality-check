@@ -112,6 +112,8 @@
   .model-list:empty { display: none; }
   .model-list li, .saved-note { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
   .model-list li:last-child, .saved-note:last-child { border-bottom: none; }
+  .model-highlights, .model-highlights p { margin-top: 5px; }
+  .model-highlights summary { padding: 0; }
   .row-actions { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 7px 14px; }
   .source-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .list-panel, .empty { padding: 16px 18px; }

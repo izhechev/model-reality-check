@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { analyzeTask } from "../public/task-matcher.js";
-import { estimate, rankModels } from "../public/comparison.js";
+import { estimate, freePaidComparison, rankModels } from "../public/comparison.js";
 
 const checkedAt = new Date().toISOString();
 function model(id, capabilities = {}) {
@@ -90,3 +90,25 @@ for (const item of cases) {
     }
   });
 }
+
+test("compares eligible free and paid listings while keeping recommendation filters intact", () => {
+  const task = { task: "Classify these messages. Tool calling is optional.", inputTokens: 1000, outputTokens: 500,
+    priority: "cost", freeOnly: true, flexibleOnly: false };
+  const free = model("free", { free: true, input: 0, output: 0 });
+  const paid = model("paid", { parameters: ["tools"] });
+  const costly = model("costly", { parameters: ["tools"], input: 0.00001 });
+  const other = model("unconfirmed-free", { input: 0, output: 0 });
+  const candidates = [free, paid, costly, other, model("custom", { source: "custom" })];
+  const score = item => item === costly ? 90 : item === paid ? 80 : -1;
+  const needs = analyzeTask(task);
+  assert.deepEqual(freePaidComparison(candidates, task, needs, score), {
+    free, paid: costly, freeExtras: [], paidExtras: ["tools"]
+  });
+  assert.deepEqual(rankModels(candidates, task, needs, score), [free]);
+  const capped = { ...task, task: task.task + " Keep the cost under $0.005 per request." };
+  assert.equal(freePaidComparison(candidates, capped, analyzeTask(capped), score).paid, paid);
+  const required = { ...task, task: "Use tool calling to look up inventory." };
+  assert.equal(freePaidComparison(candidates, required, analyzeTask(required), score).free, undefined);
+  const zeroBudget = { ...task, task: task.task + " Budget of $0 per request." };
+  assert.equal(freePaidComparison(candidates, zeroBudget, analyzeTask(zeroBudget), score).paid, undefined);
+});

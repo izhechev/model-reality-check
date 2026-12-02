@@ -2,6 +2,10 @@
 
 Model Reality Check compares models for a task and estimates what their tokens would cost. This is a reconstruction from the original project chat. The original v1.0 source and screenshots were unavailable, so the typography, colors, and spacing are approximations.
 
+[Try Model Reality Check](https://model-reality-check.pages.dev/)
+
+[![Blender task recommendations with published model scores, per-request prices, and a paid versus free comparison.](docs/model-reality-check.png)](https://model-reality-check.pages.dev/)
+
 ## Run locally
 
 Run `npm ci` once, then `npm run dev`. Open [the local app](http://127.0.0.1:8788). Wrangler serves the app and its Cloudflare Pages Worker on the same address.
@@ -16,6 +20,8 @@ Run `npm ci` once, then `npm run dev`. Open [the local app](http://127.0.0.1:878
 The comparison uses USD per input and output token plus a listed base request fee. It skips listings without a current comparable price or a known context window. The catalog still shows listings with variable pricing and links to the source. Saved rates stop appearing in recommendations after 24 hours. The comparison groups duplicate models and puts user entered rates after published rates. OpenRouter rates are for its top provider and Vercel rates are gateway base rates. Hugging Face rates are for the named provider, and any latency shown comes from its published probe.
 
 Catalog and discovery requests read public metadata. Niche search sends the search term to Hugging Face. Custom entries, watchlists, notebook notes, and the last successful catalog are stored in this browser.
+
+Open **Model highlights** under a catalog listing for its supported inputs and outputs, token limits, and provider description or benchmark score where available.
 
 ## Task matching
 
@@ -34,6 +40,12 @@ Every recommendation explains which catalog capabilities fit the task and links 
 For budgeting and related finance tasks, the app checks FinQA results from a published evaluation of specific OpenRouter routes and shows the number of financial-report questions tested. For coding, it also checks Google's LiveCodeBench results for its instruction-tuned Gemma 4 models. The app uses published Hugging Face evaluations for linked models when the benchmark matches the topic. [Finance results](https://github.com/nsozturk/finance-llm-bench#results) · [FinQA method](https://aclanthology.org/2021.emnlp-main.300/) · [Gemma model card](https://huggingface.co/google/gemma-4-31B#benchmark-results) · [Hugging Face evaluation data](https://huggingface.co/docs/hub/leaderboard-data-guide)
 
 Catalog capabilities describe what an endpoint supports. Published results describe a benchmark the model took, with its own inputs and scoring. When the sources have no matching result, the card says so and still shows why the model meets the catalog requirements. Published finance and coding results can break cost ties or inform the Quality setting. Required capabilities and price limits still apply.
+
+For creative writing prompts, the app checks EQ-Bench scores for matching model versions. **Quality** can put a higher-scoring paid model ahead of a free one when **Free only** is off. EQ-Bench is a general creative-writing test and does not score rap lyrics. [EQ-Bench Creative Writing v3](https://eqbench.com/creative_writing)
+
+For code-rendered animations, **Quality** ranks eligible models using Design Arena Code to Video scores reported in the OpenRouter catalog. The matcher treats render assets and exports as part of the code workflow and keeps explicitly requested model inputs. [OpenRouter catalog](https://openrouter.ai/api/v1/models?output_modalities=all)
+
+**Paid vs free difference** compares the top free and paid listings for the same task. It shows estimated cost, shared benchmark scores when available, and differences in listed limits and requested features.
 
 ## Live speed benchmarks
 
