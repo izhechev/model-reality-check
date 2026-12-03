@@ -28,7 +28,7 @@ export function estimate(model, inputTokens, outputTokens) {
   return model.input * inputTokens + model.output * outputTokens + model.request;
 }
 
-function hasFeature(model, feature) {
+export function hasFeature(model, feature) {
   if (feature.startsWith("language:")) {
     return feature.slice(9).split("|").some(code => model.languages?.includes(code));
   }

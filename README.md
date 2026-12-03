@@ -1,8 +1,8 @@
 # Model Reality Check v1.0
 
-Model Reality Check compares models for a task and estimates what their tokens would cost. This is a reconstruction from the original project chat. The original v1.0 source and screenshots were unavailable, so the typography, colors, and spacing are approximations.
+Describe a task to find AI models that meet its requirements. Compare free and paid options by estimated API cost, listed capabilities, and published benchmark scores.
 
-[Open the web app](https://model-reality-check.pages.dev/) · [Download the source ZIP](https://github.com/izhechev/model-reality-check/archive/refs/heads/main.zip)
+[Open the web app](https://model-reality-check.pages.dev/) · [Try the terminal version](#compare-models-in-the-terminal) · [Download the source ZIP](https://github.com/izhechev/model-reality-check/archive/refs/heads/main.zip)
 
 [![Blender task recommendations with published model scores, per-request prices, and a paid versus free comparison.](docs/model-reality-check.png)](https://model-reality-check.pages.dev/)
 
@@ -38,6 +38,20 @@ node scripts/compare.mjs "Read a PDF and return JSON" --include-paid --json
 ```
 
 Free listings appear by default. `--include-paid` also allows paid listings in the main results. The separate **Paid vs free difference** section shows the best listing of each kind when available. `--json` prints data for scripts. Use `node scripts/compare.mjs --help` to see all options or add `--base-url http://127.0.0.1:8788` to use your local server.
+
+The terminal shows up to 10 matches by default. Use `--limit 25` to see more. Each match explains which requirements it meets and links to the provider listing and any published benchmark used. For coding, the terminal shows the source and setup for the published scores, including the agent and reasoning setting when available. Quality mode uses the score to order models tested together in Google's Gemma evaluation. It keeps results from other coding tests separate. [LiveCodeBench](https://livecodebench.github.io/) · [Terminal-Bench 4.1](https://www.tbench.ai/?efforts=all&version=4.1)
+
+**Example output for the Python paper-trading task**
+
+```text
+1. Google: Gemma 4 31B (free) · OpenRouter · Top provider rate
+   $0.00 per request · $0.00 in / $0.00 out per 1M tokens
+   Why it fits: Catalog lists text input and output.
+   Ranking: 2.9 percentage points above Gemma 4 26B A4B in Google's shared LiveCodeBench v6 test.
+   Evidence: LiveCodeBench v6 · 80%
+   Source: https://huggingface.co/google/gemma-4-31B#benchmark-results (benchmark)
+   Source: https://openrouter.ai/google/gemma-4-31b-it:free (pricing and capabilities)
+```
 
 ## Catalog and prices
 
@@ -85,3 +99,7 @@ Select **Only show models with free benchmarks** to compare supported routes tha
 Time to first token measures the wait until the first visible text arrives. Total response time measures through the final response event. Vercel timings exclude the Worker’s price lookup. End-to-end tokens per second divides the provider's output token count, less reported reasoning tokens, by total response time in seconds. This also works when all text arrives in one burst. A missing usable token count leaves that rate unavailable. Each result describes that run from your browser, so the connection and provider load affect the numbers.
 
 A provider-level rate limit affects that model's result. An account-wide OpenRouter limit or a rejected account or key stops requests for that gateway. The other gateway can still run.
+
+## Project history
+
+This is a reconstruction from the original project chat. The original v1.0 source and screenshots were unavailable, so the typography, colors, and spacing are approximations.
