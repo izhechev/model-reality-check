@@ -43,6 +43,11 @@ The terminal shows up to 10 matches by default. Use `--limit 25` to see more. Ea
 
 **Example output for the Python paper-trading task**
 
+[![Live terminal output comparing Gemma 4 31B and 26B A4B, with free pricing, ranking reasons, and links to the benchmark and provider listings.](docs/model-reality-check-terminal.png)](docs/model-reality-check-terminal.png)
+
+<details>
+<summary>Read the sample output</summary>
+
 ```text
 1. Google: Gemma 4 31B (free) · OpenRouter · Top provider rate
    $0.00 per request · $0.00 in / $0.00 out per 1M tokens
@@ -52,6 +57,8 @@ The terminal shows up to 10 matches by default. Use `--limit 25` to see more. Ea
    Source: https://huggingface.co/google/gemma-4-31B#benchmark-results (benchmark)
    Source: https://openrouter.ai/google/gemma-4-31b-it:free (pricing and capabilities)
 ```
+
+</details>
 
 ## Catalog and prices
 
