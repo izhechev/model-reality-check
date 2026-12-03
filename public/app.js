@@ -1,7 +1,7 @@
-import { estimate, freePaidComparison, hasCurrentPrice, money, rankModels } from "./comparison.js";
+import { estimate, freePaidComparison, hasCurrentPrice, modelIdPattern, modelLink, money, rankModels } from "./comparison.js";
 import { analyzeTask, requirementLabel } from "./task-matcher.js";
 import { benchmarkGateways, benchmarkModel, canBenchmark } from "./benchmark.js";
-import { evidenceTopics, taskEvidenceKey, taskEvidenceTopic } from "./task-evidence.js";
+import { comparisonEvidence, evidenceTopics, taskEvidenceTopic } from "./task-evidence.js";
 
 const byId = id => document.getElementById(id);
 const refreshButton = byId("refresh");
@@ -15,7 +15,6 @@ const benchmarkGateway = byId("benchmark-gateway");
 const validPages = ["compare", "discover", "watchlist", "notebook"];
 const number = new Intl.NumberFormat("en-US");
 const checkedTime = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
-const modelIdPattern = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/;
 const storageKey = key => "model-reality-check-v1/" + key;
 
 function read(key, fallback) {
@@ -81,18 +80,6 @@ function link(label, href) {
   node.target = "_blank";
   node.rel = "noopener noreferrer";
   return node;
-}
-
-function modelLink(model) {
-  const { id, source } = model;
-  const slug = source === "huggingface-inference" ? model.modelSlug ?? id.replace(/:[^:]+$/, "") : id;
-  if (!modelIdPattern.test(slug) || slug.split("/").some(part => part === "." || part === "..")) return null;
-  if (source === "openrouter") return "https://openrouter.ai/" + slug;
-  if (source === "vercel") return slug.endsWith("-batch") ?
-    "https://ai-gateway.vercel.sh/v1/models" : "https://vercel.com/ai-gateway/models/" + slug;
-  if (source === "huggingface-inference") return "https://huggingface.co/" + slug + "#inference-providers";
-  if (source === "huggingface") return "https://huggingface.co/" + slug;
-  return null;
 }
 
 function priceText(model) {
@@ -475,17 +462,8 @@ function renderComparison() {
   const topic = taskEvidenceTopic(options.task, needs);
   const published = !needs.specialty && topic !== "code-video" && Object.hasOwn(evidenceTopics, topic)
     ? checkEvidence("/api/task-evidence?topic=" + topic, options) : null;
-  const entries = new Map((published?.data ?? []).map(record => [record.key, record]));
-  const recordFor = topic === "code-video"
-    ? model => Number.isFinite(model.codeVideoElo)
-      ? { benchmark: "Design Arena Code to Video", score: model.codeVideoElo, metric: "Elo" } : undefined
-    : model => entries.get(taskEvidenceKey(model, topic));
+  const { recordFor, evidenceRank } = comparisonEvidence(topic, published?.data);
   const hasEvidence = model => Boolean(recordFor(model));
-  const evidenceRank = model => {
-    const record = recordFor(model);
-    if (!record) return -1;
-    return record.metric === "Elo" ? record.score : 0;
-  };
   const matchSummary = describeMatch(needs, options);
   const gateway = benchmarkOnly.checked ? benchmarkGateway.value : "";
   const benchmarkable = rankModels(models.filter(model => canBenchmark(model) && (!gateway || model.source === gateway)), options, needs, evidenceRank);

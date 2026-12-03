@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "compare": "node scripts/compare.mjs",
     "dev": "wrangler pages dev --ip 127.0.0.1 --port 8788",
     "test": "node --test"
   },

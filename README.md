@@ -2,13 +2,42 @@
 
 Model Reality Check compares models for a task and estimates what their tokens would cost. This is a reconstruction from the original project chat. The original v1.0 source and screenshots were unavailable, so the typography, colors, and spacing are approximations.
 
-[Try Model Reality Check](https://model-reality-check.pages.dev/)
+[Open the web app](https://model-reality-check.pages.dev/) · [Download the source ZIP](https://github.com/izhechev/model-reality-check/archive/refs/heads/main.zip)
 
 [![Blender task recommendations with published model scores, per-request prices, and a paid versus free comparison.](docs/model-reality-check.png)](https://model-reality-check.pages.dev/)
 
-## Run locally
+## Use the web app
 
-Run `npm ci` once, then `npm run dev`. Open [the local app](http://127.0.0.1:8788). Wrangler serves the app and its Cloudflare Pages Worker on the same address.
+1. Open the app and describe your task, such as “Read a PDF and return JSON.” [Open Model Reality Check](https://model-reality-check.pages.dev/)
+2. Pick **Cost**, **Speed**, or **Quality**. Turn off **Free only** to include paid models.
+3. Select **Compare models** to see estimated prices, model capabilities, and published benchmarks where available.
+4. Open **Paid vs free difference** to compare the top eligible listings, or use **Discover** to search for models by language or task.
+
+## Download and run on your computer
+
+1. Download the ZIP and extract it. You can also use **Code → Download ZIP** on GitHub. [Download the source ZIP](https://github.com/izhechev/model-reality-check/archive/refs/heads/main.zip)
+2. Install Node.js 24 or newer. [Node.js downloads](https://nodejs.org/en/download/)
+3. Open Terminal on macOS or Linux, or PowerShell on Windows, in the extracted folder that contains `package.json`.
+
+### Run the website locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local app in your browser and keep the terminal running while you use it. Press **Ctrl+C** in the terminal to stop it. [Open the local app](http://127.0.0.1:8788/)
+
+### Compare models in the terminal
+
+The terminal command works with Node.js alone and reads the live site's public catalog and benchmark evidence. It matches your task on your computer and sends only the benchmark topic and public model IDs for evidence lookups. You can compare models without an API key.
+
+```sh
+node scripts/compare.mjs "Write Python code for a paper-trading crypto bot" --priority quality
+node scripts/compare.mjs "Read a PDF and return JSON" --include-paid --json
+```
+
+Free listings appear by default. `--include-paid` also allows paid listings in the main results. The separate **Paid vs free difference** section shows the best listing of each kind when available. `--json` prints data for scripts. Use `node scripts/compare.mjs --help` to see all options or add `--base-url http://127.0.0.1:8788` to use your local server.
 
 ## Catalog and prices
 

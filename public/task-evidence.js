@@ -50,3 +50,19 @@ export function taskEvidenceKey(model, topic) {
   if ((topic === "coding" || topic === "creative") && model.source !== "custom") return model.modelSlug?.toLowerCase() ?? null;
   return null;
 }
+
+export function comparisonEvidence(topic, records = []) {
+  const entries = new Map(records.map(record => [record.key, record]));
+  const recordFor = topic === "code-video"
+    ? model => Number.isFinite(model.codeVideoElo)
+      ? { benchmark: "Design Arena Code to Video", score: model.codeVideoElo, metric: "Elo" } : undefined
+    : model => entries.get(taskEvidenceKey(model, topic));
+  return {
+    recordFor,
+    evidenceRank(model) {
+      const record = recordFor(model);
+      if (!record) return -1;
+      return record.metric === "Elo" ? record.score : 0;
+    }
+  };
+}

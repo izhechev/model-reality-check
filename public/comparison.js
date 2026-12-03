@@ -1,6 +1,19 @@
 import { analyzeTask } from "./task-matcher.js";
 
 const maxPriceAge = 24 * 60 * 60 * 1000;
+export const modelIdPattern = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/;
+
+export function modelLink(model) {
+  const { id, source } = model;
+  const slug = source === "huggingface-inference" ? model.modelSlug ?? id.replace(/:[^:]+$/, "") : id;
+  if (!modelIdPattern.test(slug) || slug.split("/").some(part => part === "." || part === "..")) return null;
+  if (source === "openrouter") return "https://openrouter.ai/" + slug;
+  if (source === "vercel") return slug.endsWith("-batch") ?
+    "https://ai-gateway.vercel.sh/v1/models" : "https://vercel.com/ai-gateway/models/" + slug;
+  if (source === "huggingface-inference") return "https://huggingface.co/" + slug + "#inference-providers";
+  if (source === "huggingface") return "https://huggingface.co/" + slug;
+  return null;
+}
 
 export function hasCurrentPrice(model, now = Date.now()) {
   if (model.source === "custom") return false;
