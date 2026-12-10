@@ -190,3 +190,50 @@
 }
 
 .volume-figure{margin:0;align-self:center;text-align:center}.volume-figure canvas{display:block;width:100%;height:90px}.volume-figure figcaption{font-size:.8rem}.volume-figure span:first-child{color:#3856b0}.volume-figure span:last-child{color:#984018}
+
+@layer app {
+  :root {
+    --background: #e6f4fb;
+    --ink: #092647;
+    --subtle: #385571;
+    --accent: #0649ac;
+    --focus: #a32366;
+    --line: #aacbdf;
+    --tint: #d9f4ff;
+  }
+  .site-header { background: #062b59; border-bottom: 4px solid #35d7fb; }
+  .site-header nav a { color: #daefff; }
+  .site-header nav a[aria-current="page"] { border-color: #52deff; }
+  .mark { border-radius: 50%; background: #0078af; outline: 2px solid #70e8ff; }
+  .page-heading {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 192px;
+    background: #06498c url("/metro-print.png") right center / auto 150% repeat-x;
+    padding: clamp(20px, 3vw, 42px);
+    border-bottom: 5px solid #069dc7;
+    color: white;
+  }
+  .page-heading::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #063e81;
+    clip-path: polygon(0 0, 62% 0, 54% 100%, 0 100%);
+  }
+  .page-heading > div { max-width: 52%; }
+  .page-heading h1 { font-family: "Arial Black", "Segoe UI", sans-serif; font-weight: 900; font-style: italic; line-height: 1.03; }
+  .page-heading p { color: #e0f9ff; }
+  .page-heading .button { background: white; color: #073965; border: 2px solid #073965; }
+  .task-panel { border-top: 5px solid #007aab; }
+  .comparison { border-top: 4px solid #0b4889; }
+  .comparison-card.highlight { background: #e3f8ff; }
+  .primary:hover { background: #063570; }
+  @media (max-width: 750px) {
+    .page-heading { background-size: auto 115%; background-position: right top; }
+    .page-heading::before { clip-path: polygon(0 0, 78% 0, 62% 100%, 0 100%); }
+    .page-heading > div { max-width: 63%; }
+  }
+}
