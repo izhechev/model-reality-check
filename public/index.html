@@ -52,7 +52,7 @@
               <label><input type="radio" name="priority" value="quality"><span>Quality</span></label>
             </div>
           </fieldset>
-          <div class="token-fields">
+          <figure class="volume-figure"><canvas id="volume" aria-hidden="true"></canvas><figcaption><span>Input</span> / <span>Output</span> token share</figcaption></figure><div class="token-fields">
             <div class="field">
               <label for="input-tokens">Input tokens</label>
               <input id="input-tokens" type="number" min="1" max="10000000" step="1" value="1000" required>
@@ -204,5 +204,5 @@
     <span>Model Reality Check v1.0</span>
     <span>Model data from <a href="https://openrouter.ai/models">OpenRouter</a> and <a href="https://huggingface.co/models">Hugging Face</a></span>
   </footer>
-</body>
+<script type="module" src="/volume.js"></script></body>
 </html>

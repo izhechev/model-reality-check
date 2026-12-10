@@ -188,3 +188,5 @@
   }
   @media (max-width: 750px) { .shell { width: calc(100% - 32px); } }
 }
+
+.volume-figure{margin:0;align-self:center;text-align:center}.volume-figure canvas{display:block;width:100%;height:90px}.volume-figure figcaption{font-size:.8rem}.volume-figure span:first-child{color:#3856b0}.volume-figure span:last-child{color:#984018}
