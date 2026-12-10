@@ -1,3 +1,4 @@
+import { planSearch } from "./task-agent.js";
 import { estimate, freePaidComparison, hasCurrentPrice, modelIdPattern, modelLink, money, rankModels } from "./comparison.js";
 import { analyzeTask, requirementLabel } from "./task-matcher.js";
 import { benchmarkGateways, benchmarkModel, canBenchmark } from "./benchmark.js";
@@ -119,6 +120,8 @@ function page() {
 function allModels() {
   return [...state.catalog, ...state.custom];
 }
+
+let agentPlan = null;
 
 function formOptions() {
   return {
@@ -458,7 +461,7 @@ function renderPriceComparison(pair, needs, topic, recordFor, published) {
 function renderComparison() {
   const options = state.comparison ?? formOptions();
   const models = allModels();
-  const needs = analyzeTask(options);
+  const needs = analyzeTask(agentPlan?.task === options.task ? { ...options, task: options.task + "; " + agentPlan.extra } : options);
   const topic = taskEvidenceTopic(options.task, needs);
   const published = !needs.specialty && topic !== "code-video" && Object.hasOwn(evidenceTopics, topic)
     ? checkEvidence("/api/task-evidence?topic=" + topic, options) : null;
@@ -718,8 +721,44 @@ async function refreshCatalog(manual = false) {
   }
 }
 
+const agentRun = byId("agent-run");
+let activeRequest = null;
+function clearAgent() {
+  activeRequest?.abort();
+  activeRequest = null;
+  agentRun.disabled = false;
+  agentPlan = null;
+  status("agent-status", "");
+}
+byId("task").addEventListener("input", clearAgent);
+agentRun.addEventListener("click", async () => {
+  const task = byId("task").value.trim();
+  const key = byId("agent-key").value.trim();
+  if (!task || !key) return status("agent-status", "Enter a task and an OpenRouter key first.", true);
+  if (!compareForm.reportValidity()) return;
+  clearAgent();
+  const controller = new AbortController();
+  activeRequest = controller;
+  agentRun.disabled = true;
+  status("agent-status", "Reading your task…");
+  try {
+    const plan = await planSearch(task, key, AbortSignal.any([controller.signal, AbortSignal.timeout(60000)]));
+    if (activeRequest !== controller) return;
+    agentPlan = { ...plan, task };
+    markComparison();
+    status("agent-status", plan.explanation + (plan.extra ? " Search criteria: " + plan.extra + "." : ""));
+  } catch (error) {
+    if (activeRequest === controller) status("agent-status", error instanceof SyntaxError ? "The agent returned an unreadable search. Try again." : error.message, true);
+  } finally {
+    if (activeRequest === controller) {
+      activeRequest = null;
+      agentRun.disabled = false;
+    }
+  }
+});
 compareForm.addEventListener("submit", event => {
   event.preventDefault();
+  clearAgent();
   markComparison();
   byId("results-title").focus();
 });
@@ -728,6 +767,7 @@ compareForm.addEventListener("change", event => {
   byId("flexible-help").hidden = !byId("flexible-only").checked;
 });
 byId("example").addEventListener("click", () => {
+  clearAgent();
   byId("task").value = "Extract invoice fields from an image and return JSON.";
   markComparison();
   byId("task").focus();
