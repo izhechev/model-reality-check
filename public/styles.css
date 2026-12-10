@@ -146,3 +146,45 @@
     .form-grid { grid-template-columns: minmax(0, 1fr); }
   }
 }
+
+@layer app {
+  :root {
+    --background: #f0f3f5;
+    --paper: #fff;
+    --ink: #171d2b;
+    --subtle: #4a5465;
+    --accent: #5034aa;
+    --tint: #eee9fa;
+    --line: #ccd2db;
+    --input-line: #798397;
+    --focus: #5836bc;
+    --radius: 3px;
+  }
+  .shell { width: min(1352px, calc(100% - 64px)); }
+  .site-header { background: #1d2035; color: #fff; }
+  .site-header .version, .site-header nav a { color: #d0cce3; }
+  .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: #fff; border-color: #c8b7ff; }
+  .site-header :focus-visible { outline-color: #c8b7ff; }
+  .mark { background: #5e40b0; }
+  main { padding-top: clamp(26px, 4vw, 48px); }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1; letter-spacing: -.06em; }
+  .catalog-status { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
+  .task-panel { border-top: 3px solid var(--accent); }
+  .button, .segments label span { border-radius: 3px; }
+  .primary:hover { background: #402687; }
+  .comparison { border-top: 2px solid var(--ink); }
+  .comparison-card.highlight { background: #f4efff; }
+  .tag { min-height: 2rem; }
+  .metric strong { font-family: ui-monospace, monospace; letter-spacing: -.035em; }
+  @media (min-width: 1120px) {
+    #compare-page:not([hidden]) { display: grid; grid-template-columns: minmax(285px, .68fr) minmax(0, 1.65fr); gap: 16px 24px; align-items: start; }
+    #compare-page > .page-heading, #compare-page > .catalog-status { grid-column: 1 / -1; margin-bottom: 0; }
+    #compare-form { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 18px; }
+    #compare-form textarea { min-height: 110px; }
+    #compare-form .task-actions { flex-wrap: wrap; gap: 10px; }
+    #compare-page > .content-section { margin-top: 0; }
+    #compare-page > details { grid-column: 1 / -1; margin-top: 0; }
+    .comparison-card { padding-inline: 12px; }
+  }
+  @media (max-width: 750px) { .shell { width: calc(100% - 32px); } }
+}
